@@ -248,78 +248,58 @@ main{margin-left:var(--sidebar);flex:1;padding:20px 22px;min-width:0}
 .un-meta{font-size:10.5px;color:var(--muted)}
 
 /* ══════════════════════════════════════════════
-   SHORTS PAGE — CSS snap scroll (native, mobile-perfect)
+   SHORTS PAGE
 ══════════════════════════════════════════════ */
-#page-shorts{display:none;position:fixed;inset:0;top:56px;background:#000;z-index:100;flex-direction:column}
-#page-shorts.active{display:flex}
-.shorts-feed{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative}
-.shorts-feed::-webkit-scrollbar{display:none}
-.short-slide{scroll-snap-align:start;scroll-snap-stop:always;height:calc(100svh - 56px);min-height:calc(100dvh - 56px);width:100%;position:relative;display:flex;align-items:center;justify-content:center;background:#000;flex-shrink:0}
-.short-inner{position:relative;height:100%;width:100%;max-width:440px;margin:0 auto}
-
-/* thumbnail shown instantly while iframe loads */
-.short-thumb{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(0px);transition:opacity .3s}
-.short-thumb.hide{opacity:0;pointer-events:none}
-.short-player{position:absolute;inset:0;background:#000}
-.short-player iframe{width:100%;height:100%;border:none;display:block}
-
+#page-shorts{display:none;position:fixed;inset:0;top:56px;background:#000;z-index:100;overflow:hidden}
+#page-shorts.active{display:flex;flex-direction:column}
+.shorts-feed{flex:1;overflow:hidden;position:relative}
+.short-slide{position:absolute;inset:0;transition:transform .38s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center}
+.short-slide.current{transform:translateY(0)}
+.short-slide.prev{transform:translateY(-100%)}
+.short-slide.next{transform:translateY(100%)}
+.short-inner{position:relative;height:100%;max-width:420px;width:100%;margin:0 auto}
+.short-player{width:100%;height:100%;background:#000}
+.short-player iframe{width:100%;height:100%;border:none}
 .short-overlay{position:absolute;inset:0;pointer-events:none}
-.short-actions{position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:all;z-index:5}
-.s-action{display:flex;flex-direction:column;align-items:center;gap:4px}
-.s-action-btn{width:44px;height:44px;background:rgba(255,255,255,.13);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:#fff;transition:background .15s;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.s-action-btn:active{background:rgba(255,255,255,.28)}
-.s-action-btn.liked{background:rgba(255,61,61,.55)}
-.s-action-btn.subbed{background:rgba(255,61,61,.55)}
-.s-action-label{font-size:11px;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8);text-align:center}
-.short-info{position:absolute;bottom:0;left:0;right:60px;padding:14px 14px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88));pointer-events:all;z-index:5}
-.short-ch{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.short-ch-av{width:28px;height:28px;border-radius:50%;background:var(--surface);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:#fff;flex-shrink:0}
+
+/* Shorts right actions */
+.short-actions{position:absolute;right:12px;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:all}
+.s-action{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.s-action-btn{width:42px;height:42px;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:#fff;transition:background .15s;backdrop-filter:blur(8px)}
+.s-action-btn:hover{background:rgba(255,255,255,.22)}
+.s-action-btn.liked{background:rgba(255,61,61,.5)}
+.s-action-btn.subbed{background:rgba(255,61,61,.5)}
+.s-action-label{font-size:11px;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+/* Shorts bottom info */
+.short-info{position:absolute;bottom:0;left:0;right:0;padding:16px 16px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:all}
+.short-ch{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer}
+.short-ch-av{width:28px;height:28px;border-radius:50%;background:var(--surface);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:#fff}
 .short-ch-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.short-ch-name{font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.short-title{font-size:13px;color:rgba(255,255,255,.92);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.short-loading-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4}
-.short-loading-badge .spin{width:38px;height:38px;border:3px solid rgba(255,255,255,.15);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.short-ch-name{font-size:13px;font-weight:600;color:#fff}
+.short-title{font-size:13px;color:rgba(255,255,255,.9);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Shorts nav arrows */
+.short-nav-up,.short-nav-down{position:absolute;left:50%;transform:translateX(-50%);width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;backdrop-filter:blur(6px);border:none;transition:background .15s;z-index:10}
+.short-nav-up:hover,.short-nav-down:hover{background:rgba(255,255,255,.25)}
+.short-nav-up{top:8px}
+.short-nav-down{bottom:8px}
+
+/* Shorts loading */
+.short-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+.short-loading .spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ══ SHORTS COMMENTS PANEL ══ */
-#shorts-comments{position:fixed;left:0;right:0;bottom:0;height:72vh;background:var(--surface);border-radius:18px 18px 0 0;z-index:300;transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
-#shorts-comments.open{transform:translateY(0)}
-.sc-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 0}
-.sc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid var(--border)}
-.sc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
-.sc-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:2px;-webkit-tap-highlight-color:transparent}
-.sc-body{flex:1;overflow-y:auto;padding:0 16px 20px}
+/* Shorts error */
+.short-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#111;text-align:center;padding:20px;display:none}
+.short-err.show{display:flex}
+.short-err p{color:var(--muted);font-size:13px}
+.short-err a{color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;padding:8px 16px;border:1px solid var(--accent);border-radius:14px}
 
-/* ══ CHANNEL PROFILE PAGE ══ */
-#page-channel{display:none;position:fixed;inset:0;top:56px;background:var(--bg);z-index:150;overflow-y:auto}
-#page-channel.open{display:block}
-.ch-profile-header{background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);padding:28px 22px 20px;border-bottom:1px solid var(--border)}
-.ch-profile-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.ch-profile-av{width:72px;height:72px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:#fff;flex-shrink:0;overflow:hidden;border:2px solid var(--border)}
-.ch-profile-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.ch-profile-info{flex:1;min-width:0}
-.ch-profile-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px}
-.ch-profile-meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
-.ch-profile-sub-btn{padding:9px 20px;background:var(--accent);border:none;border-radius:20px;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:opacity .15s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.ch-profile-sub-btn.subbed{background:var(--card);border:1px solid var(--border);color:var(--text)}
-.ch-profile-sub-btn:active{opacity:.8}
-.ch-back{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:16px;-webkit-tap-highlight-color:transparent;width:fit-content}
-.ch-back:hover{color:var(--text)}
-.ch-profile-body{padding:20px 22px}
-
-/* ══ MOBILE RESPONSIVE ══ */
-@media(max-width:600px){
-  .p-layout{grid-template-columns:1fr;padding:12px 14px 30px}
-  .pactions{gap:5px}
-  .pabtn{padding:6px 10px;font-size:12px}
-  main{padding:14px 14px}
-  .vgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-  header{padding:0 12px;gap:10px}
-  .search-wrap{max-width:none}
-  .user-name{display:none}
-  .ch-profile-av{width:56px;height:56px;font-size:22px}
-  .ch-profile-name{font-size:17px}
-}
+/* Shorts side peek */
+.shorts-progress{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:10;max-width:200px}
+.sp-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s}
+.sp-dot.active{background:#fff}
 
 /* ══════════════════════════════════════════════
    NOTIF PANEL
@@ -564,53 +544,17 @@ main{margin-left:var(--sidebar);flex:1;padding:20px 22px;min-width:0}
 </div>
 
 <!-- ══════════════════════════════════════════
-     SHORTS FEED (snap-scroll, slides injected by JS)
+     SHORTS FEED
 ══════════════════════════════════════════ -->
 <div id="page-shorts">
   <div class="shorts-feed" id="shorts-feed">
-    <!-- slides injected here by JS -->
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     SHORTS COMMENTS PANEL
-══════════════════════════════════════════ -->
-<div id="shorts-comments">
-  <div class="sc-handle"></div>
-  <div class="sc-head">
-    <div class="sc-title">Comments <span class="comments-count" id="sc-count"></span></div>
-    <button class="sc-close" onclick="closeShortsComments()">×</button>
-  </div>
-  <div class="sc-body">
-    <div id="sc-list"></div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     CHANNEL PROFILE PAGE
-══════════════════════════════════════════ -->
-<div id="page-channel">
-  <div class="ch-profile-header">
-    <div class="ch-back" onclick="closeChannelProfile()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      Back
-    </div>
-    <div class="ch-profile-top">
-      <div class="ch-profile-av" id="chp-av"></div>
-      <div class="ch-profile-info">
-        <div class="ch-profile-name" id="chp-name">Loading...</div>
-        <div class="ch-profile-meta">
-          <span id="chp-subs"></span>
-          <span id="chp-vids"></span>
-        </div>
-      </div>
-      <button class="ch-profile-sub-btn" id="chp-sub-btn" onclick="toggleProfileSub()">Subscribe</button>
-    </div>
-  </div>
-  <div class="ch-profile-body">
-    <div class="sec-title"><span style="color:var(--accent)">▶</span> Videos</div>
-    <div class="vgrid" id="grid-channel"></div>
-    <button class="load-more" id="lm-channel" onclick="loadMoreChannel()" style="display:none">Load More</button>
+    <button class="short-nav-up" id="s-nav-up" onclick="shortNav(-1)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <!-- Slides injected here -->
+    <button class="short-nav-down" id="s-nav-down" onclick="shortNav(1)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
   </div>
 </div>
 
@@ -1121,95 +1065,125 @@ async function loadTrending() {
   } catch(e) { document.getElementById('grid-trending').innerHTML=`<div class="err-msg">${esc(e.message)}</div>`; }
 }
 
-// ── SHORTS (snap-scroll + IntersectionObserver) ──────────
-let shortsVideos = [];
-let shortPageToken = '';
-let shortObserver = null;
-let currentShortVid = '';
-
+// ── SHORTS ─────────────────────────────────────────────
 async function showShorts() {
+  // hide main layout, show shorts full-screen
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('nav-shorts').classList.add('active');
-  document.getElementById('app').style.display = 'none';
-  const sp = document.getElementById('page-shorts');
-  sp.classList.add('active');
+  document.getElementById('app').style.display='none';
+  const sp=document.getElementById('page-shorts');
+  sp.style.display='flex';
 
   if (!shortsVideos.length) {
-    await loadShorts(true);
+    await loadShorts();
+  } else {
+    renderShortSlides();
   }
 }
 
-async function loadShorts(reset=false) {
-  if (reset) { shortsVideos=[]; shortPageToken=''; document.getElementById('shorts-feed').innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="spin" style="width:38px;height:38px;border:3px solid rgba(255,255,255,.15);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite"></div></div>'; }
-  const queries=['#shorts gaming','#shorts funny','#shorts viral','#shorts music','#shorts satisfying'];
-  const q = queries[Math.floor(Math.random()*queries.length)];
+async function loadShorts() {
+  const feed=document.getElementById('shorts-feed');
+  // Show loading
+  const loading=document.createElement('div');
+  loading.className='short-loading';
+  loading.innerHTML='<div class="spin"></div>';
+  feed.appendChild(loading);
+
   try {
-    const data = await ytAPI('search',{part:'snippet',type:'video',q,maxResults:25,videoDuration:'short',pageToken:shortPageToken||''});
-    shortPageToken = data.nextPageToken||'';
-    const ids = data.items.map(i=>i.id?.videoId).filter(Boolean).join(',');
-    const det = await ytAPI('videos',{part:'snippet,statistics,contentDetails',id:ids});
-    // Keep only true shorts (≤ 3 min)
-    const filtered = det.items.filter(v=>{
-      const m=(v.contentDetails?.duration||'').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+    // Search for shorts — use #shorts hashtag and short duration filter
+    const queries=['#shorts gaming','#shorts funny','#shorts viral','#shorts music','#shorts cooking'];
+    const q=queries[Math.floor(Math.random()*queries.length)];
+    const data=await ytAPI('search',{part:'snippet',type:'video',q,maxResults:25,videoDuration:'short',pageToken:shortPageToken||''});
+    shortPageToken=data.nextPageToken||'';
+    const ids=data.items.map(i=>i.id?.videoId).filter(Boolean).join(',');
+    const det=await ytAPI('videos',{part:'snippet,statistics,contentDetails',id:ids});
+    // Filter: only truly short videos (≤ 3 minutes)
+    const filtered=det.items.filter(v=>{
+      const d=v.contentDetails?.duration||'';
+      const m=d.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
       if (!m) return true;
-      return +(m[1]||0)===0 && +(m[2]||0)<=3;
+      const h=+(m[1]||0),min=+(m[2]||0);
+      return h===0 && min<=3;
     });
-    if (reset) document.getElementById('shorts-feed').innerHTML='';
-    filtered.forEach(v=>appendShortSlide(v));
-    shortsVideos.push(...filtered);
-    fetchAvatars(filtered.map(v=>v.snippet?.channelId).filter(Boolean));
-    setupShortObserver();
+    loading.remove();
+    if (!filtered.length) { showToast('No shorts found, try again'); return; }
+    shortsVideos=[...shortsVideos,...filtered];
+    if (shortsVideos.length<5) { await loadShorts(); return; }
+    shortIdx=0;
+    renderShortSlides();
+    fetchAvatars(shortsVideos.map(v=>v.snippet?.channelId).filter(Boolean));
   } catch(e) {
-    document.getElementById('shorts-feed').innerHTML=`<div style="color:var(--muted);text-align:center;padding:40px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${esc(e.message)}</div>`;
+    loading.remove();
+    showToast('Error loading Shorts: '+e.message);
   }
 }
 
-function appendShortSlide(v) {
-  const vid = v.id?.videoId||v.id||'';
-  const snip = v.snippet||{};
-  const stat = v.statistics||{};
-  const chId = snip.channelId||'';
-  const chName = snip.channelTitle||'';
-  const thumb = snip.thumbnails?.maxres?.url||snip.thumbnails?.high?.url||snip.thumbnails?.medium?.url||'';
-  const isLiked = !!S.likes[vid];
-  const isSubbed = !!S.subs[chId];
-  const letter = (chName[0]||'C').toUpperCase();
-  const avUrl = chAvatarCache[chId]||'';
+function renderShortSlides() {
+  const feed=document.getElementById('shorts-feed');
+  // Remove old slides
+  feed.querySelectorAll('.short-slide').forEach(s=>s.remove());
 
-  const slide = document.createElement('div');
-  slide.className = 'short-slide';
-  slide.dataset.vid = vid;
+  // Render current, prev, next
+  [-1, 0, 1].forEach(offset => {
+    const idx=shortIdx+offset;
+    if (idx<0||idx>=shortsVideos.length) return;
+    const v=shortsVideos[idx];
+    const slide=buildShortSlide(v,idx);
+    if (offset===-1) slide.classList.add('prev');
+    else if (offset===0) slide.classList.add('current');
+    else slide.classList.add('next');
+    feed.appendChild(slide);
+  });
 
-  slide.innerHTML = `
+  // If near end, load more
+  if (shortIdx >= shortsVideos.length-3) loadShorts();
+}
+
+function buildShortSlide(v, idx) {
+  const vid=v.id?.videoId||v.id||'';
+  const snip=v.snippet||{};
+  const stat=v.statistics||{};
+  const chId=snip.channelId||'';
+  const chName=snip.channelTitle||'';
+  const isLiked=!!S.likes[vid];
+  const isSubbed=!!S.subs[chId];
+  const letter=(chName[0]||'C').toUpperCase();
+  const avUrl=chAvatarCache[chId]||'';
+
+  const slide=document.createElement('div');
+  slide.className='short-slide';
+  slide.dataset.vid=vid;
+  slide.dataset.idx=idx;
+
+  slide.innerHTML=`
     <div class="short-inner">
-      <div class="short-thumb" id="sthumb-${vid}" style="background-image:url('${esc(thumb)}')"></div>
-      <div class="short-loading-badge" id="sload-${vid}"><div class="spin" style="width:38px;height:38px;border:3px solid rgba(255,255,255,.15);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite"></div></div>
-      <div class="short-player" id="splayer-${vid}"></div>
+      <div class="short-player" id="sp-${vid}">
+        <div class="short-loading"><div class="spin"></div></div>
+      </div>
+      <div class="short-err" id="se-${vid}">
+        <p>This short can't be embedded.</p>
+        <a href="https://www.youtube.com/shorts/${vid}" target="_blank">Watch on YouTube ↗</a>
+      </div>
       <div class="short-overlay">
+        <!-- Actions -->
         <div class="short-actions">
           <div class="s-action">
-            <button class="s-action-btn ${isLiked?'liked':''}" id="sl-${vid}" data-vid="${vid}">
+            <button class="s-action-btn ${isLiked?'liked':''}" id="sl-${vid}" onclick="toggleShortLike('${vid}',this)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="${isLiked?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
             <span class="s-action-label">${fmtN(stat.likeCount||0)}</span>
           </div>
           <div class="s-action">
-            <button class="s-action-btn ${isSubbed?'subbed':''}" id="ss-${vid}" data-vid="${vid}" data-chid="${esc(chId)}" data-chname="${esc(chName)}">
+            <button class="s-action-btn ${isSubbed?'subbed':''}" id="ss-${vid}" onclick="toggleShortSub('${vid}','${esc(chId)}','${esc(chName)}',this)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </button>
             <span class="s-action-label">${isSubbed?'Subbed':'Sub'}</span>
           </div>
           <div class="s-action">
-            <button class="s-action-btn" data-share="${vid}">
+            <button class="s-action-btn" onclick="shareShort('${vid}')">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
             <span class="s-action-label">Share</span>
-          </div>
-          <div class="s-action">
-            <button class="s-action-btn" data-comments="${vid}">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </button>
-            <span class="s-action-label">Comments</span>
           </div>
           <div class="s-action">
             <button class="s-action-btn" onclick="window.open('https://www.youtube.com/shorts/${vid}','_blank')">
@@ -1218,9 +1192,10 @@ function appendShortSlide(v) {
             <span class="s-action-label">YT</span>
           </div>
         </div>
+        <!-- Bottom info -->
         <div class="short-info">
-          <div class="short-ch" data-chid="${esc(chId)}" data-chname="${esc(chName)}">
-            <div class="short-ch-av" data-chid="${esc(chId)}">${avUrl?`<img src="${esc(avUrl)}" alt=""/>`:esc(letter)}</div>
+          <div class="short-ch">
+            <div class="short-ch-av" data-chid="${esc(chId)}">${avUrl?`<img src="${esc(avUrl)}" alt="" onerror="this.style.display='none'"/>`:esc(letter)}</div>
             <span class="short-ch-name">${esc(chName)}</span>
           </div>
           <div class="short-title">${esc(snip.title||'')}</div>
@@ -1228,100 +1203,70 @@ function appendShortSlide(v) {
       </div>
     </div>`;
 
-  // Wire up events via addEventListener (no inline JS with data)
-  slide.querySelector(`#sl-${vid}`).addEventListener('click', e=>{
-    e.stopPropagation();
-    const btn=e.currentTarget;
-    if (S.likes[vid]) { delete S.likes[vid]; btn.classList.remove('liked'); btn.querySelector('svg').setAttribute('fill','none'); showToast('Removed like'); }
-    else { S.likes[vid]={vid,likedAt:new Date().toISOString()}; btn.classList.add('liked'); btn.querySelector('svg').setAttribute('fill','currentColor'); showToast('❤️ Liked!'); }
-    saveAcctState();
-  });
-
-  slide.querySelector(`#ss-${vid}`).addEventListener('click', e=>{
-    e.stopPropagation();
-    const btn=e.currentTarget;
-    const cid=btn.dataset.chid, cn=btn.dataset.chname;
-    if (S.subs[cid]) { delete S.subs[cid]; btn.classList.remove('subbed'); btn.nextElementSibling.textContent='Sub'; showToast(`Unsubscribed from ${cn}`); }
-    else { S.subs[cid]={title:cn,subbedAt:new Date().toISOString()}; btn.classList.add('subbed'); btn.nextElementSibling.textContent='Subbed'; showToast(`✓ Subscribed to ${cn}`); addNotif(`New uploads from ${cn}!`); }
-    saveAcctState(); renderSidebarSubs();
-  });
-
-  slide.querySelector('[data-share]')?.addEventListener('click', e=>{
-    e.stopPropagation();
-    const url=`https://www.youtube.com/shorts/${vid}`;
-    if (navigator.share) navigator.share({url});
-    else navigator.clipboard?.writeText(url).then(()=>showToast('📋 Link copied!'));
-  });
-
-  slide.querySelector('[data-comments]')?.addEventListener('click', e=>{
-    e.stopPropagation();
-    openShortsComments(vid);
-  });
-
-  slide.querySelector('.short-ch')?.addEventListener('click', ()=>{
-    showChannelProfile(chId, chName);
-  });
-
-  document.getElementById('shorts-feed').appendChild(slide);
+  // Load iframe when slide becomes current
+  return slide;
 }
 
-// IntersectionObserver: load iframe when slide is ≥50% visible
-function setupShortObserver() {
-  if (shortObserver) shortObserver.disconnect();
-  shortObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const slide = entry.target;
-      const vid = slide.dataset.vid;
-      if (!vid) return;
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-        // Load iframe if not loaded yet
-        const player = document.getElementById('splayer-'+vid);
-        if (player && !player.querySelector('iframe')) {
-          const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${vid}&rel=0&modestbranding=1&playsinline=1`;
-          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-          iframe.allowFullscreen = true;
-          iframe.style.cssText = 'width:100%;height:100%;border:none;display:block';
-          // Hide thumbnail + loader once iframe loads
-          iframe.addEventListener('load', () => {
-            document.getElementById('sthumb-'+vid)?.classList.add('hide');
-            document.getElementById('sload-'+vid)?.remove();
-          });
-          player.appendChild(iframe);
-        }
-        currentShortVid = vid;
-        trackShortView(shortsVideos.find(v=>(v.id?.videoId||v.id)===vid));
-        // Pre-load next slide's iframe
-        const nextSlide = slide.nextElementSibling;
-        if (nextSlide?.dataset.vid) {
-          const nid = nextSlide.dataset.vid;
-          const np = document.getElementById('splayer-'+nid);
-          if (np && !np.querySelector('iframe')) {
-            const ni = document.createElement('iframe');
-            ni.src = `https://www.youtube.com/embed/${nid}?autoplay=0&loop=1&playlist=${nid}&rel=0&modestbranding=1&playsinline=1`;
-            ni.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-            ni.style.cssText = 'width:100%;height:100%;border:none;display:block';
-            ni.addEventListener('load',()=>{document.getElementById('sthumb-'+nid)?.classList.add('hide');document.getElementById('sload-'+nid)?.remove();});
-            np.appendChild(ni);
-          }
-        }
-        // Load more when near end
-        const feed = document.getElementById('shorts-feed');
-        const slides = feed.querySelectorAll('.short-slide');
-        const idx = Array.from(slides).indexOf(slide);
-        if (idx >= slides.length - 4) loadShorts(false);
-      }
+function loadShortIframe(vid) {
+  const container=document.getElementById('sp-'+vid);
+  if (!container||container.querySelector('iframe')) return;
+  container.innerHTML=`<iframe
+    src="https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${vid}&rel=0&modestbranding=1&playsinline=1&mute=0"
+    allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
+    allowfullscreen style="width:100%;height:100%;border:none"
+    onerror="document.getElementById('se-${vid}').classList.add('show')"></iframe>`;
+}
+
+function shortNav(dir) {
+  if (shortTransitioning) return;
+  const newIdx = shortIdx + dir;
+  if (newIdx < 0 || newIdx >= shortsVideos.length) return;
+  shortTransitioning = true;
+
+  const feed=document.getElementById('shorts-feed');
+  const current=feed.querySelector('.short-slide.current');
+  const target =feed.querySelector(dir<0?'.short-slide.prev':'.short-slide.next');
+
+  if (!target) {
+    shortTransitioning=false; return;
+  }
+
+  // Animate out current
+  current?.classList.replace('current', dir<0?'next':'prev');
+  target.classList.replace(dir<0?'prev':'next','current');
+
+  shortIdx = newIdx;
+
+  setTimeout(() => {
+    shortTransitioning = false;
+    // Remove the slide that slid away
+    feed.querySelectorAll('.short-slide').forEach(s => {
+      if (!s.classList.contains('current')) s.remove();
     });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.short-slide').forEach(s => shortObserver.observe(s));
+    // Load iframe for current
+    const vid=shortsVideos[shortIdx]?.id?.videoId||shortsVideos[shortIdx]?.id||'';
+    loadShortIframe(vid);
+    // Pre-render neighbors
+    renderShortNeighbors();
+    // Track
+    trackShortView(shortsVideos[shortIdx]);
+  }, 380);
 }
 
-function killShortsAudio() {
-  // Stop all short iframes by clearing their src
-  document.querySelectorAll('#shorts-feed iframe').forEach(iframe => {
-    iframe.src = '';
-  });
+function renderShortNeighbors() {
+  const feed=document.getElementById('shorts-feed');
+  // prev
+  if (shortIdx>0 && !feed.querySelector('.short-slide.prev')) {
+    const s=buildShortSlide(shortsVideos[shortIdx-1],shortIdx-1);
+    s.classList.add('prev');
+    feed.insertBefore(s,feed.querySelector('.short-slide.current'));
+  }
+  // next
+  if (shortIdx<shortsVideos.length-1 && !feed.querySelector('.short-slide.next')) {
+    const s=buildShortSlide(shortsVideos[shortIdx+1],shortIdx+1);
+    s.classList.add('next');
+    feed.querySelector('.short-slide.current').after(s);
+  }
 }
 
 function trackShortView(v) {
@@ -1330,120 +1275,65 @@ function trackShortView(v) {
   const snip=v.snippet||{};
   S.viewCounts[vid]=(S.viewCounts[vid]||0)+1;
   S.history=[{videoId:vid,title:snip.title,thumb:snip.thumbnails?.medium?.url,channel:snip.channelTitle,channelId:snip.channelId,viewedAt:new Date().toISOString()},...S.history.filter(h=>h.videoId!==vid)].slice(0,200);
-  S.watchProfile[snip.categoryId||'0']=(S.watchProfile[snip.categoryId||'0']||0)+3;
+  S.watchProfile[snip.categoryId||'0']=(S.watchProfile[snip.categoryId||'0']||0)+5;
   saveAcctState();
 }
 
-function exitShorts() {
-  killShortsAudio();
-  document.getElementById('page-shorts').classList.remove('active');
-  document.getElementById('app').style.display='flex';
-  if (shortObserver) shortObserver.disconnect();
-}
+// Touch/swipe for shorts
+let touchStartY=0;
+document.getElementById('page-shorts').addEventListener('touchstart',e=>{touchStartY=e.touches[0].clientY;},{passive:true});
+document.getElementById('page-shorts').addEventListener('touchend',e=>{
+  const dy=touchStartY-e.changedTouches[0].clientY;
+  if (Math.abs(dy)>50) shortNav(dy>0?1:-1);
+},{passive:true});
 
-// ── SHORTS COMMENTS ───────────────────────────────────
-function openShortsComments(vid) {
-  const panel = document.getElementById('shorts-comments');
-  panel.classList.add('open');
-  document.getElementById('sc-count').textContent = '';
-  const list = document.getElementById('sc-list');
-  list.innerHTML = `<div class="comments-loading"><div class="c-spin"></div> Loading...</div>`;
-  loadShortsComments(vid, true);
-}
-function closeShortsComments() {
-  document.getElementById('shorts-comments').classList.remove('open');
-}
-async function loadShortsComments(vid, replace=true) {
-  try {
-    const data = await ytAPI('commentThreads',{part:'snippet,replies',videoId:vid,maxResults:20,order:'relevance'});
-    if (replace) document.getElementById('sc-list').innerHTML = '';
-    if (data.pageInfo?.totalResults) document.getElementById('sc-count').textContent = fmtN(data.pageInfo.totalResults);
-    if (!data.items?.length) { document.getElementById('sc-list').innerHTML='<div class="comments-disabled">No comments.</div>'; return; }
-    data.items.forEach(t => renderComment(t, document.getElementById('sc-list')));
-  } catch {
-    document.getElementById('sc-list').innerHTML = '<div class="comments-disabled">Comments unavailable.</div>';
+// Scroll wheel for shorts
+document.getElementById('page-shorts').addEventListener('wheel',e=>{
+  e.preventDefault();
+  if (Math.abs(e.deltaY)>30) shortNav(e.deltaY>0?1:-1);
+},{passive:false});
+
+function toggleShortLike(vid,btn) {
+  if (S.likes[vid]) {
+    delete S.likes[vid];
+    btn.classList.remove('liked');
+    btn.querySelector('svg').setAttribute('fill','none');
+    showToast('Removed like');
+  } else {
+    S.likes[vid]={vid,likedAt:new Date().toISOString()};
+    btn.classList.add('liked');
+    btn.querySelector('svg').setAttribute('fill','currentColor');
+    showToast('❤️ Liked!');
   }
+  saveAcctState();
 }
 
-// ── CHANNEL PROFILE ───────────────────────────────────
-let profileChannelId = '';
-let profilePageToken = '';
-
-async function showChannelProfile(chId, chName) {
-  if (!chId) return;
-  profileChannelId = chId;
-  profilePageToken = '';
-  // Kill shorts audio if coming from shorts
-  killShortsAudio();
-
-  const page = document.getElementById('page-channel');
-  page.classList.add('open');
-  document.getElementById('chp-name').textContent = chName || 'Loading...';
-  document.getElementById('chp-av').textContent = (chName||'C')[0].toUpperCase();
-  document.getElementById('chp-subs').textContent = '';
-  document.getElementById('chp-vids').textContent = '';
-  document.getElementById('chp-sub-btn').textContent = S.subs[chId] ? '✓ Subscribed' : 'Subscribe';
-  document.getElementById('chp-sub-btn').className = 'ch-profile-sub-btn' + (S.subs[chId]?' subbed':'');
-  skels('grid-channel', 12);
-
-  // Fetch channel details
-  try {
-    const d = await ytAPI('channels',{part:'snippet,statistics',id:chId});
-    if (d.items?.length) {
-      const ch = d.items[0];
-      const snip = ch.snippet||{};
-      const stat = ch.statistics||{};
-      document.getElementById('chp-name').textContent = snip.title||chName;
-      document.getElementById('chp-subs').textContent = fmtN(stat.subscriberCount)+' subscribers';
-      document.getElementById('chp-vids').textContent = fmtN(stat.videoCount)+' videos';
-      const thumb = snip.thumbnails?.medium?.url||snip.thumbnails?.default?.url||'';
-      if (thumb) {
-        chAvatarCache[chId] = thumb;
-        document.getElementById('chp-av').innerHTML = `<img src="${esc(thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/>`;
-      } else {
-        document.getElementById('chp-av').textContent = (snip.title||chName||'C')[0].toUpperCase();
-      }
-    }
-  } catch {}
-
-  // Load videos
-  await loadChannelVideos(chId, true);
-}
-
-async function loadChannelVideos(chId, replace=true) {
-  try {
-    const data = await ytAPI('search',{part:'snippet',type:'video',channelId:chId,order:'date',maxResults:20,pageToken:profilePageToken||''});
-    profilePageToken = data.nextPageToken||'';
-    const ids = data.items.map(i=>i.id?.videoId).filter(Boolean).join(',');
-    if (!ids) { document.getElementById('grid-channel').innerHTML='<div class="empty" style="grid-column:1/-1"><h3>No videos found</h3></div>'; return; }
-    const det = await ytAPI('videos',{part:'snippet,statistics,contentDetails',id:ids});
-    if (replace) document.getElementById('grid-channel').innerHTML = '';
-    det.items.forEach((v,i)=>renderCard(v,'grid-channel',i*35));
-    fetchAvatars(det.items.map(v=>v.snippet?.channelId).filter(Boolean));
-    document.getElementById('lm-channel').style.display = profilePageToken ? 'block' : 'none';
-  } catch(e) {
-    document.getElementById('grid-channel').innerHTML = `<div class="err-msg">${esc(e.message)}</div>`;
-  }
-}
-
-async function loadMoreChannel() { await loadChannelVideos(profileChannelId, false); }
-
-function closeChannelProfile() {
-  document.getElementById('page-channel').classList.remove('open');
-}
-
-function toggleProfileSub() {
-  const chId = profileChannelId;
-  const chName = document.getElementById('chp-name').textContent;
-  const btn = document.getElementById('chp-sub-btn');
+function toggleShortSub(vid,chId,chName,btn) {
   if (S.subs[chId]) {
-    delete S.subs[chId]; btn.textContent='Subscribe'; btn.className='ch-profile-sub-btn';
+    delete S.subs[chId];
+    btn.classList.remove('subbed');
+    btn.nextElementSibling.textContent='Sub';
     showToast(`Unsubscribed from ${chName}`);
   } else {
-    S.subs[chId]={title:chName,subbedAt:new Date().toISOString()}; btn.textContent='✓ Subscribed'; btn.className='ch-profile-sub-btn subbed';
-    showToast(`✓ Subscribed to ${chName}`); addNotif(`New uploads from ${chName}!`);
+    S.subs[chId]={title:chName,subbedAt:new Date().toISOString()};
+    btn.classList.add('subbed');
+    btn.nextElementSibling.textContent='Subbed';
+    showToast(`✓ Subscribed to ${chName}`);
+    addNotif(`New uploads from ${chName}!`);
   }
-  saveAcctState(); renderSidebarSubs();
+  saveAcctState();
+  renderSidebarSubs();
+}
+
+function shareShort(vid) {
+  const url=`https://www.youtube.com/shorts/${vid}`;
+  if (navigator.share) navigator.share({url});
+  else navigator.clipboard?.writeText(url).then(()=>showToast('📋 Link copied!'));
+}
+
+function exitShorts() {
+  document.getElementById('page-shorts').style.display='none';
+  document.getElementById('app').style.display='flex';
 }
 
 // ── RENDER CARD ────────────────────────────────────────
